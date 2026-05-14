@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+        body{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background:#0f172a;
+        }
+        .container{
+            width:600px;
+            padding:40px;
+            border-radius:20px;
+            background-color: #143072;
+        }
+        .daraja{
+            text-align:center;
+            font-size:60px;
+            color:#ffd700;
+            margin-bottom:10px;
+        }
+        .title{
+            text-align:center;
+            color:#9ca3af;
+            margin-bottom:30px;
+        }      
+        .range  {
+            width: 500px;
+            height: 10px;
+            border-radius: 10px;
+            background: #ffd700;
+            cursor: pointer;
+        }
+        
+        .result{
+            display:flex;
+            gap:20px;
+            margin-top:30px;
+        }
+        
+        .box{
+            flex:1;
+            padding:25px;
+            border-radius:15px;
+            text-align:center;
+        }
+        
+        .fahrenheit{
+            border:2px solid orange;
+            color:orange;
+        }
+        
+        .kelvin{
+            border:2px solid #8b5cf6;
+            color:#8b5cf6;
+        }
+        
+        .box h2{
+            font-size:28px;
+            margin-bottom:5px;
+        }
+        
+        .box p{
+            color:#9ca3af;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <h1 class="daraja">0°C</h1>
+        <h3 class="title">🌬️ Serin</h3>
+        <input type="range" min="-50" max="50" value="0" class="range">
+        <div class="result">
+            <div class="box fahrenheit">
+                <h2 id="f">32.00</h2>
+                <p>°F Fahrenheit</p>
+            </div>
+            <div class="box kelvin">
+                <h2 id="k">273.15</h2>
+                <p>K Kelvin</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const range = document.querySelector(".range")
+        const title = document.querySelector(".title")
+        const daraja = document.querySelector(".daraja")
+        const f = document.getElementById("f")
+        const k = document.getElementById("k")
+        
+        range.oninput = () => {
+            
+            let value = range.value
+            
+            daraja.innerHTML = value + "°C"
+            
+            f.innerHTML = ((value * 9/5) + 32).toFixed(2)
+            k.innerHTML = (parseFloat(value) + 273.15).toFixed(2)
+            
+            if(value < 0){
+                title.innerHTML = "🥶 Sovuq"
+                range.style.accentColor = "blue"
+                daraja.style.color = "blue"
+            }
+            
+            if(value > 0 && value < 15){
+                title.innerHTML = "🌬️ Serin"
+                range.style.accentColor = "greenyellow"
+                daraja.style.color = "greenyellow"
+            }
+            
+            if(value > 15 && value < 25){
+                title.innerHTML = "🙂 yoqimli"
+                range.style.accentColor = "orange"
+                daraja.style.color = "orange"
+            }
+            
+            if(value > 25 && value < 35){
+                title.innerHTML = "☀️ Issiq"
+                range.style.accentColor = "orange"
+                daraja.style.color = "orange"
+            }
+            
+            if(value > 35){
+                title.innerHTML = "🔥 Juda issiq"
+                range.style.accentColor = "red"
+                daraja.style.color = "red"
+            }
+        }
+    </script>
+</body>
+</html>
